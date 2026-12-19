@@ -24,7 +24,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          ref: main
+          ref: refs/heads/main
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

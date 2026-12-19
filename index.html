@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top Magic Pass – ab Steffisburg</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #5d6b82;
+      --primary: #0b5cad;
+      --primary-dark: #083f77;
+      --open: #147d3f;
+      --closed: #b42318;
+      --border: #dce4ef;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: white;
+      padding: 2.5rem 1.25rem 2rem;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+    h2 { margin: 2rem 0 1rem; font-size: 1.45rem; }
+    h3 { margin: 0; font-size: 1.15rem; }
+    p { margin: .35rem 0; }
+    .muted { color: var(--muted); }
+    header .muted { color: #dbeafe; }
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: .8rem;
+      margin-top: 1.4rem;
+    }
+    .summary div {
+      background: rgba(255,255,255,.12);
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: .8rem;
+      padding: .75rem .9rem;
+    }
+    main { padding: 0 1.25rem 2.5rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: 0 4px 18px rgba(23, 32, 51, .05);
+    }
+    .card-head { display: flex; justify-content: space-between; gap: .75rem; align-items: start; }
+    .rank { color: var(--muted); font-weight: 700; }
+    .drive { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: .15rem .55rem;
+      font-size: .78rem;
+      font-weight: 700;
+      color: white;
+      background: var(--muted);
+    }
+    .badge.open { background: var(--open); }
+    .badge.closed { background: var(--closed); }
+    .facts { margin: .8rem 0; padding: 0; list-style: none; }
+    .facts li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--border); padding: .25rem 0; }
+    .facts li span:first-child { color: var(--muted); }
+    .facts li span:last-child { text-align: right; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 700; }
+    .forecast { margin-top: .8rem; }
+    .forecast summary { cursor: pointer; font-weight: 700; color: var(--primary); }
+    .links { margin-top: .8rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    a { color: var(--primary); }
+    .toolbar { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
+    input {
+      width: min(100%, 380px);
+      padding: .65rem .8rem;
+      border: 1px solid var(--border);
+      border-radius: .6rem;
+      font: inherit;
+      background: white;
+    }
+    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--border); border-radius: .8rem; }
+    footer { padding: 1.5rem 1.25rem 2.5rem; color: var(--muted); font-size: .9rem; }
+    footer .container { border-top: 1px solid var(--border); padding-top: 1rem; }
+    .error { color: var(--closed); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Top Magic Pass – ab Farmweg 14, Steffisburg</h1>
+      <p class="muted">Echte OSRM-Fahrzeiten auf OpenStreetMap-Daten · Top 10 mit aktuellen Magic-Pass- und Wetterdaten</p>
+      <div class="summary" id="summary"></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Top 10 – schnellste erreichbare Magic-Pass-Ziele</h2>
+    <div class="grid" id="top10"></div>
+
+    <h2>Alle Magic-Pass-Destinationen</h2>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Skigebiet oder Ziel filtern …" aria-label="Liste filtern">
+      <span class="muted" id="count"></span>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>#</th><th>Skigebiet</th><th>Fahrzeit</th><th>Zielstandort</th><th>Status</th><th>Kanton</th></tr>
+        </thead>
+        <tbody id="all-rows"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Methode:</strong> Startkoordinate per Photon/OpenStreetMap geocodiert. Fahrzeiten mit OSRM (Profil <code>driving</code>) zu 636 offiziellen Lift-/Parkplatz-Koordinaten aus der Magic-Pass-Karte berechnet. Pro Destination wird der schnellste Zielstandort angezeigt. OSRM snappt Ziele auf das nächste befahrbare Straßennetz.</p>
+      <p><strong>Datenstand:</strong> 19.12.2026. Offizielle Status-, Pisten- und Wetterdaten von Magic Pass; Modell-Schneehöhen und zusätzliche Wetterdetails von Open-Meteo. Fehlende offizielle Schnee- oder Pistenmeldungen werden als „k. A.“ gekennzeichnet.</p>
+      <p>
+        <a href="https://map.magicpass.ch/de/skigebiet">Magic-Pass-Karte</a> ·
+        <a href="https://www.magicpass.ch/de/json-meteo">Magic-Pass-Status/Wetter</a> ·
+        <a href="https://router.project-osrm.org/">OSRM</a> ·
+        <a href="https://open-meteo.com/">Open-Meteo</a> ·
+        <a href="data/drive-times-by-destination.csv">CSV nach Destination</a> ·
+        <a href="data/drive-times-all-targets.csv">CSV alle 636 Ziele</a>
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const escapeHtml = (value) => String(value ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#039;');
+
+    const value = (v, suffix = '') => v === null || v === undefined || v === '' ? 'k. A.' : `${escapeHtml(v)}${suffix}`;
+    const statusBadge = (status) => {
+      const open = String(status || '').toLowerCase() === 'offen' || String(status || '').toLowerCase() === 'open';
+      return `<span class="badge ${open ? 'open' : 'closed'}">${escapeHtml(status || 'k. A.')}</span>`;
+    };
+
+    function fact(label, content) {
+      return `<li><span>${escapeHtml(label)}</span><span>${content}</span></li>`;
+    }
+
+    function renderSummary(data) {
+      const openTop = data.top10.filter(d => String(d.status).toLowerCase() === 'offen').length;
+      document.getElementById('summary').innerHTML = `
+        <div><strong>Start</strong><br><span class="muted">${escapeHtml(data.start.address)}</span></div>
+        <div><strong>Routing</strong><br><span class="muted">OSRM / OpenStreetMap</span></div>
+        <div><strong>Datenbasis</strong><br><span class="muted">${data.allDestinations.length} Destinationen · 636 Ziele</span></div>
+        <div><strong>Top 10 aktuell offen</strong><br><span class="muted">${openTop} von ${data.top10.length}</span></div>`;
+    }
+
+    function renderTop10(data) {
+      document.getElementById('top10').innerHTML = data.top10.map(d => {
+        const officialCount = d.snowReport && d.snowReport.pisteCount;
+        const pisteCount = officialCount ? `${escapeHtml(officialCount)} (Snowreport)` : `${value(d.mapSlopeCount)} (Karteninventar)`;
+        const officialSnow = d.snowReport && d.snowReport.snowHeightCm !== null && d.snowReport.snowHeightCm !== undefined
+          ? `${escapeHtml(d.snowReport.snowHeightCm)} cm (offiziell)`
+          : 'keine offizielle Schneehöhenmeldung';
+        const modelSnow = d.current && d.current.modelSnowDepthCm !== null && d.current.modelSnowDepthCm !== undefined
+          ? `Modell Open-Meteo: ${escapeHtml(d.current.modelSnowDepthCm)} cm am Zielstandort`
+          : '';
+        const forecastRows = (d.forecast5d || []).map(day => `
+          <tr>
+            <td>${escapeHtml(day.date)}</td>
+            <td>${escapeHtml(day.condition || 'k. A.')}</td>
+            <td>${value(day.tminC)}–${value(day.tmaxC)} °C</td>
+            <td>${value(day.snowfallCm, ' cm')}</td>
+          </tr>`).join('');
+        return `
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <div class="rank">Rang ${d.rank}</div>
+                <h3>${escapeHtml(d.name)}</h3>
+                <div class="muted">${escapeHtml(d.targetService || '')}</div>
+              </div>
+              <div class="drive">${d.driveMinutes} Min</div>
+            </div>
+            <p>${statusBadge(d.status)} ${d.slopesStatus ? `<span class="muted">Pisten: ${escapeHtml(d.slopesStatus)}</span>` : ''}</p>
+            <ul class="facts">
+              ${fact('Anlagen offen/total', `${value(d.liftsOpen)} / ${value(d.liftsTotal)}`)}
+              ${fact('Pisten offen/total', `${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km`)}
+              ${fact('Pistenanzahl', pisteCount)}
+              ${fact('Höhe', value(d.altitude))}
+              ${fact('Lawinenstufe', d.avalanche ? `${escapeHtml(d.avalanche)}/5` : 'k. A.')}
+              ${fact('Aktuell', d.current ? `${value(d.current.temperatureC, ' °C')} · ${escapeHtml(d.current.condition || 'k. A.')}` : 'k. A.')}
+              ${fact('Wind', d.current && d.current.windspeed ? `${escapeHtml(d.current.windspeed)} ${escapeHtml(d.current.winddir || '')}` : 'k. A.')}
+              ${fact('Schnee', officialSnow)}
+            </ul>
+            ${modelSnow ? `<p class="muted">${modelSnow}</p>` : ''}
+            <details class="forecast">
+              <summary>5-Tage-Vorhersage</summary>
+              <table>
+                <thead><tr><th>Datum</th><th>Wetter</th><th>Temp.</th><th>Neuschnee</th></tr></thead>
+                <tbody>${forecastRows}</tbody>
+              </table>
+            </details>
+            <div class="links">
+              ${d.officialUrl ? `<a href="${escapeHtml(d.officialUrl)}" target="_blank" rel="noopener">Magic Pass</a>` : ''}
+              ${d.bulletin ? `<a href="${escapeHtml(d.bulletin)}" target="_blank" rel="noopener">Snowreport</a>` : ''}
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderAll(data, filter = '') {
+      const q = filter.trim().toLowerCase();
+      const rows = data.allDestinations.filter(d =>
+        !q || `${d.name} ${d.targetService} ${d.canton}`.toLowerCase().includes(q)
+      );
+      document.getElementById('count').textContent = `${rows.length} von ${data.allDestinations.length}`;
+      document.getElementById('all-rows').innerHTML = rows.map(d => `
+        <tr>
+          <td>${d.rank}</td>
+          <td>${escapeHtml(d.name)}</td>
+          <td>${d.driveMinutes} Min</td>
+          <td>${escapeHtml(d.targetService || '')}</td>
+          <td>${statusBadge(d.status)}</td>
+          <td>${escapeHtml(d.canton || '')}</td>
+        </tr>`).join('');
+    }
+
+    fetch('data/dashboard-data.json')
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(data => {
+        renderSummary(data);
+        renderTop10(data);
+        renderAll(data);
+        document.getElementById('search').addEventListener('input', event => renderAll(data, event.target.value));
+      })
+      .catch(error => {
+        document.getElementById('top10').innerHTML = `<p class="error">Daten konnten nicht geladen werden: ${escapeHtml(error.message)}</p>`;
+      });
+  </script>
+</body>
+</html>

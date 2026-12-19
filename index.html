@@ -232,7 +232,7 @@
       <div class="section-head">
         <div>
           <h2 id="filter-title">Filter</h2>
-          <p class="muted">Top 10 und vollständige Liste gemeinsam filtern.</p>
+          <p class="muted">Filter berechnen die Top 10 aus allen Destinationen neu.</p>
         </div>
       </div>
       <form id="filters">
@@ -277,7 +277,7 @@
       <div class="section-head">
         <div>
           <h2 id="top10-title">Top 10 – schnellste erreichbare Ziele</h2>
-          <p class="muted">Kompakte Übersicht mit Details und 5-Tage-Vorhersage.</p>
+          <p class="muted">Top 10 aus den gefilterten Destinationen, mit Details und 5-Tage-Vorhersage.</p>
         </div>
         <span class="count" id="top10-count"></span>
       </div>
@@ -339,18 +339,25 @@
       return badge(open ? 'Pisten offen' : closed ? 'Pisten geschlossen' : 'Pisten k. A.', open ? 'open' : closed ? 'closed' : 'neutral');
     };
     const hasOpenPistes = (d) => number(d.openPisteKm) > 0 || String(d.slopesStatus || '').toLowerCase() === 'open';
+    const driveTimeSeconds = (d) => {
+      const seconds = Number(d.driveSeconds);
+      if (d.driveSeconds !== null && d.driveSeconds !== undefined && d.driveSeconds !== '' && Number.isFinite(seconds)) return seconds;
+      return number(d.driveMinutes) * 60;
+    };
+    const byDriveTime = (a, b) => driveTimeSeconds(a) - driveTimeSeconds(b) || String(a.name).localeCompare(String(b.name), 'de');
 
     function fact(label, content) {
       return `<li><span>${escapeHtml(label)}</span><span>${content}</span></li>`;
     }
 
-    function renderSummary(data) {
-      const openTop = data.top10.filter(d => isOpen(d.status)).length;
-      const openPisteKm = Math.round(data.top10.reduce((sum, d) => sum + number(d.openPisteKm), 0) * 10) / 10;
+    function renderSummary(data, topItems) {
+      const destinations = data.allDestinations || data.top10;
+      const openTop = topItems.filter(d => isOpen(d.status)).length;
+      const openPisteKm = Math.round(topItems.reduce((sum, d) => sum + number(d.openPisteKm), 0) * 10) / 10;
       document.getElementById('summary').innerHTML = `
         <div class="summary-item"><strong>${escapeHtml(data.start.region)}</strong><span>Startregion</span></div>
-        <div class="summary-item"><strong>${data.allDestinations.length}</strong><span>Destinationen</span></div>
-        <div class="summary-item"><strong>${openTop} / ${data.top10.length}</strong><span>Top 10 geöffnet</span></div>
+        <div class="summary-item"><strong>${destinations.length}</strong><span>Destinationen</span></div>
+        <div class="summary-item"><strong>${openTop} / ${topItems.length}</strong><span>Top 10 geöffnet</span></div>
         <div class="summary-item"><strong>${openPisteKm} km</strong><span>Pisten offen in Top 10</span></div>`;
     }
 
@@ -422,11 +429,12 @@
         </article>`;
     }
 
-    function renderTop10(items, total) {
-      document.getElementById('top10-count').textContent = `${items.length} von ${total}`;
+    function renderTop10(items, candidateCount) {
+      const possible = Math.min(10, candidateCount);
+      document.getElementById('top10-count').textContent = `${items.length} von ${possible}`;
       document.getElementById('top10').innerHTML = items.length
         ? items.map(destinationCard).join('')
-        : '<p class="empty">Keine Top-10-Ziele entsprechen den Filtern.</p>';
+        : '<p class="empty">Keine Destinationen entsprechen den Filtern.</p>';
     }
 
     function renderAll(items, total) {
@@ -478,11 +486,15 @@
 
     function render(data) {
       const filters = readFilters();
-      const topItems = data.top10.filter(d => matches(d, filters));
-      const allItems = data.allDestinations.filter(d => matches(d, filters));
-      renderTop10(topItems, data.top10.length);
-      renderAll(allItems, data.allDestinations.length);
-      document.getElementById('filter-count').textContent = `${topItems.length} von ${data.top10.length} Top-Zielen · ${allItems.length} von ${data.allDestinations.length} Destinationen`;
+      const destinations = data.allDestinations || data.top10;
+      const allItems = destinations
+        .filter(d => matches(d, filters))
+        .sort(byDriveTime);
+      const topItems = allItems.slice(0, 10).map((d, index) => ({ ...d, rank: index + 1 }));
+      renderSummary(data, topItems);
+      renderTop10(topItems, allItems.length);
+      renderAll(allItems, destinations.length);
+      document.getElementById('filter-count').textContent = `${allItems.length} von ${destinations.length} Destinationen · Top 10 aus den gefilterten Zielen`;
     }
 
     fetch('data/dashboard-data.json')
@@ -491,7 +503,6 @@
         return response.json();
       })
       .then(data => {
-        renderSummary(data);
         const form = document.getElementById('filters');
         form.addEventListener('input', () => render(data));
         form.addEventListener('change', () => render(data));

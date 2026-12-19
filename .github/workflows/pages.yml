@@ -22,9 +22,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          ref: refs/heads/main
+        run: git -c protocol.version=0 clone --depth 1 --branch main "https://github.com/${{ github.repository }}.git" .
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

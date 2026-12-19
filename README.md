@@ -34,4 +34,6 @@ Dann `http://localhost:8000` öffnen.
 
 ## GitHub Pages
 
-Die Seite liegt in `index.html` im Repo-Root und kann mit GitHub Pages aus dem Branch `/ (root)` bereitgestellt werden.
+Der Workflow `.github/workflows/pages.yml` stellt `index.html` und `data/` über GitHub Pages bereit, wenn eine Änderung auf `main` gemergt wird. Er kann auch manuell über **Actions → Deploy GitHub Pages → Run workflow** gestartet werden.
+
+Vor dem ersten Deployment ist einmalig unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** auszuwählen. Danach übernimmt der Workflow die Veröffentlichung.

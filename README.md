@@ -4,7 +4,7 @@ Statisches Dashboard mit echten OSRM-Fahrzeiten von **Steffisburg** zu den Magic
 
 ## Dateien
 
-- `index.html` – Dashboard mit Filtern, die die Top 10 aus allen Destinationen neu berechnen, kompakten Karten und 5-Tage-Vorhersage
+- `index.html` – Platzsparendes Dashboard mit Filtern, neu berechneter Top 10, kompakter Tabellenübersicht und aufklappbaren Details
 - `data/dashboard-data.json` – aufbereitete Dashboard-Daten
 - `data/drive-times-by-destination.csv` – Fahrzeiten für alle 95 Destinationen
 - `data/drive-times-all-targets.csv` – Fahrzeiten für alle 636 offiziellen Lift-/Parkplatz-Ziele

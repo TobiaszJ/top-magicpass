@@ -1,0 +1,96 @@
+rank,destination,drive_minutes,drive_seconds,target_service,target_category,lat,lng,status,canton,official_url
+1,Homberg,11,687.9,Dreiligass-Winteregg,surface_lift,46.772613,7.677548,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/homberg-3589
+2,Heimenschwand,17,1045.2,Skilift Heimenschwand,surface_lift,46.825777,7.681477,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/heimenschwand-1795
+3,Linden,18,1100.7,Skilift Schindelberg 1,surface_lift,46.843888,7.678127,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/linden-4449
+4,Niederhorn,23,1386.2,Beatenbucht – Beatenberg,funicular,46.685487,7.747072,Offen,Bern,https://www.magicpass.ch/de/skigebiete/niederhorn-1796
+5,Schwanden,25,1480.9,Tellerlift Allmendschwand,surface_lift,46.735251,7.731118,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/schwanden-3587
+6,Aeschiallmend,25,1491.1,Trainingslift Windegg Aeschiried,cord_lift,46.649378,7.72372,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/aeschiallmend-1805
+7,Wilerallmi,27,1646.8,Wilerallmi,surface_lift,46.724481,7.738912,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/wilerallmi-3588
+8,Eriz,28,1688,Skilift 2,surface_lift,46.783898,7.826608,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/eriz-1797
+9,Kiental,29,1734.4,Kiental-Ramslauenen,chairlift,46.585534,7.723463,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/kiental-2770
+10,Faltschen,29,1735.3,Skilift Faltschen,surface_lift,46.630562,7.719132,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/faltschen-1804
+11,Gurnigelbad,30,1822.4,Gurnigelbad,ski_lifts,46.758585,7.446124,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/gurnigelbad-2769
+12,Wiriehorn,32,1904.6,A • Wiriehorn: Riedli–Nüegg,chairlift,46.61206654,7.53185481,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/wiriehorn-1383
+13,Riffenmatt,35,2083.9,Riffenmatt,surface_lift,46.76349,7.353809,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/riffenmatt-2776
+14,Bumbach Schangnau,35,2100.3,C • Kinderlift,cord_lift,46.812271,7.887415,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/bumbach-schangnau-2765
+15,Marbachegg,35,2104.3,Marbach-Marbachegg,gondola_lift,46.84997,7.895525,Geschlossen,Luzern,https://www.magicpass.ch/de/skigebiete/marbachegg-2773
+16,Gantrisch Gurnigel,35,2110.5,Kuhberg,surface_lift,46.72177,7.450435,Offen,Bern,https://www.magicpass.ch/de/skigebiete/gantrisch-gurnigel-2767
+17,Springenboden,36,2161.7,l • Halten–Springenboden Schlepplift,surface_lift,46.61873396390119,7.569850981235504,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/springenboden-1360
+18,Rüschegg,38,2296.9,Rüschegg,surface_lift,46.76011,7.420246,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/ruschegg-2777
+19,Selital,41,2454.7,Zauberteppich Selital,carpet_ski_lift,46.74305888529506,7.389469742774963,Offen,Bern,https://www.magicpass.ch/de/skigebiete/selital-2778
+20,Grimmialp,41,2464.3,I • Kinderlift Egg,surface_lift,46.56922065,7.48471767,Offen,Bern,https://www.magicpass.ch/de/skigebiete/grimmialp-1382
+21,Habkern,42,2519.4,Skilift Habkern Sattelegg,,46.731841,7.861288,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/habkern-1798
+22,Beatenberg-Hohwald,42,2528.3,Skilift Hohwald,surface_lift,46.704934,7.81596,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/beatenberg-hohwald-1799
+23,Rossberg,44,2627.8,Rossberg,,46.6380521,7.4456925,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/rossberg-1801
+24,Jaunpass,47,2792.9,Skilift Winteregg,surface_lift,46.596507,7.349697,Offen,Bern,https://www.magicpass.ch/de/skigebiete/jaunpass-1802
+25,Ottenleue,49,2927.5,Skilift Ottenleue,surface_lift,46.731819,7.364667,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/ottenleue-2775
+26,Bergbahnen Gstaad,50,2972.8,B1 • Zweisimmen - Eggweid,gondola_lift,46.55102068,7.37443328,Offen,Bern / Waadt,https://www.magicpass.ch/de/skigebiete/bergbahnen-gstaad-4447
+27,Axalp,53,3201.4,C • Dotzweglift,surface_lift,46.72352400000001,8.0430357,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/axalp-1800
+28,Jaun,53,3204.8,F • Pinocchio - Kleinskilift,,46.60956252646778,7.292647361755371,Offen,Freiburg,https://www.magicpass.ch/de/skigebiete/jaun-19
+29,Meiringen-Hasliberg,56,3379.4,PB 1 • Meiringen – Reuti,cable_car,46.72835807036745,8.192077875137329,Offen,Bern,https://www.magicpass.ch/de/skigebiete/meiringen-hasliberg-4451
+30,Schwarzsee,59,3545.4,A • Sesselbahn Riggisalp,chairlift,46.669281,7.288199,Offen,Freiburg,https://www.magicpass.ch/de/skigebiete/schwarzsee-32
+31,Balmberg,59,3557.4,Höfli,cord_lift,47.264724,7.540697,Geschlossen,Solothurn,https://www.magicpass.ch/de/skigebiete/balmberg-4444
+32,Lauchernalp,65,3899.6,A • Wiler-Lauchernalp,cable_car,46.40190904,7.77779889,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/lauchernalp-2771
+33,Charmey,66,3978.9,Charmey - Vounetse,gondola_lift,46.61862176919183,7.168900966644287,Offen,Freiburg,https://www.magicpass.ch/de/skigebiete/charmey-14
+34,Prés-d'Orvin,67,4036.4,2 • Les Prés d'Orvin 2,surface_lift,47.150159,7.171307,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/pres-d-orvin-601
+35,Sörenberg,68,4069.1,Ochsenweid Zubringerlift (08.30 - 12.00 Uhr),surface_lift,46.824899,8.023265,Offen,Luzern,https://www.magicpass.ch/de/skigebiete/sorenberg-4455
+36,Tramelan,72,4314.8,Téléski de la Combe,surface_lift,47.214352,7.084134,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/tramelan-34
+37,La Berra,74,4460.1,Le Brand - La Gormanda,surface_lift,46.686855,7.155571,Offen,Freiburg,https://www.magicpass.ch/de/skigebiete/la-berra-20
+38,Moléson,75,4518.7,Moléson-Village,surface_lift,46.56189595,7.03707039,Offen,Freiburg,https://www.magicpass.ch/de/skigebiete/moleson-28
+39,Les Paccots,75,4522.7,J • Corbetta,surface_lift,46.52226790516529,6.944670975208282,Geschlossen,Freiburg,https://www.magicpass.ch/de/skigebiete/les-paccots-25
+40,Valbirse,76,4531.6,Valbirse,surface_lift,47.230144,7.270894,Geschlossen,Bern,https://www.magicpass.ch/de/skigebiete/valbirse-5521
+41,Grenchenberg,76,4583.5,Skilift Unterberg,surface_lift,47.222009,7.3811,Geschlossen,Solothurn,https://www.magicpass.ch/de/skigebiete/grenchenberg-4446
+42,Hohe Winde,78,4669,Hohe Winde,surface_lift,47.347421,7.602079,Geschlossen,Solothurn,https://www.magicpass.ch/de/skigebiete/hohe-winde-5569
+43,Crêt-du-Puy,80,4785.1,La Balère,surface_lift,47.092841,6.982518,Geschlossen,Neuenburg,https://www.magicpass.ch/de/skigebiete/cret-du-puy-17
+44,Bugnenets-Savagnières,80,4808.4,Le Petit-Marmet,surface_lift,47.12639,7.00778,Geschlossen,Neuenburg,https://www.magicpass.ch/de/skigebiete/bugnenets-savagnieres-12
+45,Rathvel,83,4950.1,2 • Gros Niremont,surface_lift,46.539021,6.978173,Geschlossen,Freiburg,https://www.magicpass.ch/de/skigebiete/rathvel-31
+46,Glacier 3000,83,5009.9,Reusch - Oldenegg,cable_car,46.36533492,7.23551832,Geschlossen,Waadt,https://www.magicpass.ch/de/skigebiete/glacier-3000-85
+47,Mörlialp Giswil,86,5130.8,Tellerlift,surface_lift,46.825349,8.108267,Offen,Obwalden,https://www.magicpass.ch/de/skigebiete/morlialp-giswil-4453
+48,Les Mosses-La Lécherette,86,5143.1,14M • Baby Lécherette,surface_lift,46.4200167227791,7.107478380203247,Offen,Waadt,https://www.magicpass.ch/de/skigebiete/les-mosses-la-lecherette-24
+49,Les Diablerets,93,5570.5,17M • Diablerets Express,gondola_lift,46.34570190238075,7.155162692070007,Offen,Waadt,https://www.magicpass.ch/de/skigebiete/les-diablerets-22
+50,Ste-Croix/Les Rasses,95,5687.7,PinoCorde,cord_lift,46.829829,6.540116,Geschlossen,Waadt,https://www.magicpass.ch/de/skigebiete/ste-croix-les-rasses-2772
+51,Les Pléiades,95,5711,5 • Télébob,cord_lift,46.48522977297819,6.91910684108734,Geschlossen,Waadt,https://www.magicpass.ch/de/skigebiete/les-pleiades-89
+52,Melchsee-Frutt,96,5749.9,A • Stöckalp - Melchsee-Frutt,gondola_lift,46.8019193802817,8.279018998146057,Offen,Obwalden,https://www.magicpass.ch/de/skigebiete/melchsee-frutt-4452
+53,Klewenalp-Stockhütte,96,5776.4,A • Beckenried-Klewenalp,cable_car,46.96621488735895,8.473208248615265,Offen,Nidwalden,https://www.magicpass.ch/de/skigebiete/klewenalp-stockhutte-5500
+54,Métabief,98,5854.4,TSF Troupezy,chairlift,46.751647,6.368586,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/metabief-1794
+55,Leysin,99,5947.2,Skibus Solepraz-Parchets,bus,46.37702703,7.04851833,Offen,Waadt,https://www.magicpass.ch/de/skigebiete/leysin-26
+56,Robella Val-de-Travers,100,5986.6,Buttes-La Robella,chairlift,46.88623,6.551362,Geschlossen,Neuenburg,https://www.magicpass.ch/de/skigebiete/robella-val-de-travers-937
+57,Vallée de Joux,104,6225.5,Téléski du Lac de Joux,surface_lift,46.64786004738992,6.317347884178161,Geschlossen,Waadt,https://www.magicpass.ch/de/skigebiete/vallee-de-joux-87
+58,Villars-Gryon,110,6570.3,A • BVB Villars-Bretaye,,46.295924,7.056486,Offen,Waadt,https://www.magicpass.ch/de/skigebiete/villars-gryon-37
+59,Les Rochers - de - Naye,119,7153.7,29 • Téléski de Jaman : partie supérieure,surface_lift,46.44421693692596,6.982948780059814,Offen,Waadt,https://www.magicpass.ch/de/skigebiete/les-rochers--de--naye-90
+60,Saint-Cergue,122,7322,TK Corps de Garde,surface_lift,46.445677,6.156529,Geschlossen,Waadt,https://www.magicpass.ch/de/skigebiete/saint-cergue-3611
+61,Sattel-Hochstuckli,122,7346.5,Drehgondelbahn Sattel - Mostelberg,gondola_lift,47.078463,8.634451,Offen,Schwyz,https://www.magicpass.ch/de/skigebiete/sattel-hochstuckli-5568
+62,Les Marécottes,124,7451.2,Les Marécottes - La Creusaz,gondola_lift,46.111263,7.006406,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/les-marecottes-23
+63,Thollon-les-Mémises,128,7683,Télécabine,gondola_lift,46.390444,6.717204,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/thollon-les-memises-3610
+64,Jura-sur-Léman (Transfrontalier),133,7971.4,Tuffes,surface_lift,46.453187,6.065943,Offen,Frankreich / Waadt,https://www.magicpass.ch/de/skigebiete/jura-sur-leman-transfrontalier-3608
+65,Bernex,134,8023.7,La Mouille,surface_lift,46.355964,6.689224,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/bernex-5567
+66,Ovronnaz,134,8050.4,H • Baby-lift station,cord_lift,46.20504477540625,7.1616992354393,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/ovronnaz-30
+67,Vercorin,135,8097.9,A • Chalais - Vercorin,cable_car,46.2677222935669,7.511858940124512,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/vercorin-35
+68,Monts Jura,141,8434.8,TC Fierney,gondola_lift,46.282658,6.00685,Geschlossen,Frankreich,https://www.magicpass.ch/de/skigebiete/monts-jura-3609
+69,Mayens de Conthey,145,8709,Téléski des Ombrins,surface_lift,46.2528523,7.2853628,Geschlossen,Wallis,https://www.magicpass.ch/de/skigebiete/mayens-de-conthey-27
+70,Anzère,146,8760.6,10 • Village,surface_lift,46.29814284762897,7.398444414138794,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/anzere-4
+71,Nax - Mt-Noble,147,8811.9,Télésiège La Vachette,chairlift,46.219381,7.466483,Geschlossen,Wallis,https://www.magicpass.ch/de/skigebiete/nax--mt-noble-29
+72,Jeizinen,152,9106.7,Luftseilbahn Gampel-Jeizinen,cable_car,46.31550229380035,7.739283442497253,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/jeizinen-1381
+73,Unterbäch,153,9193.9,Raron - Unterbäch,cable_car,46.30326766,7.80105901,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/unterbach-2779
+74,Rosswald,156,9341.3,Ried - Rosswald,gondola_lift,46.31396093693594,8.02562266588211,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/rosswald-1803
+75,Les Habères,156,9386.9,ESF-Schneedraht,cord_lift,46.245123,6.472205,Geschlossen,Frankreich,https://www.magicpass.ch/de/skigebiete/les-haberes-3607
+76,Espace Dent-Blanche (La Forclaz),157,9400.7,"Babylift ""Homazo"" - Les Haudères",cord_lift,46.082457320198,7.508401572704315,Geschlossen,Wallis,https://www.magicpass.ch/de/skigebiete/espace-dent-blanche-la-forclaz-117
+77,Espace Dent-Blanche (Evolène),157,9433.8,A • Lannaz - Chemeuille,chairlift,46.12156292929536,7.47669517993927,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/espace-dent-blanche-evolene-88
+78,Blatten-Belalp,157,9448,J • 2324 Blatten-Chiematte,gondola_lift,46.35887404834002,7.984026968479156,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/blatten-belalp-4445
+79,Grimentz-Zinal,160,9594.6,Grimentz - Espace Weisshorn,cable_car,46.17628266,7.57395811,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/grimentz-zinal-18
+80,Hirmentaz,160,9623.6,Atemzüge,chairlift,46.2457,6.5122,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/hirmentaz-3590
+81,Leukerbad (Torrent & Gemmi),161,9670.4,B • Flaschen - Torrentalp,gondola_lift,46.36101942820998,7.622907757759094,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/leukerbad-torrent-gemmi-602
+82,St-Luc / Chandolin,162,9736.7,1 • Funiculaire St-Luc - Tignousa,funicular,46.21962966,7.60252029,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/st-luc--chandolin-33
+83,Eischoll,162,9747.9,Eischoll - Striggen,chairlift,46.292473,7.780775,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/eischoll-2766
+84,Massif des Brasses,166,9979.1,TK Le Crépyr,surface_lift,46.18045811191979,6.441383538099956,Geschlossen,Frankreich,https://www.magicpass.ch/de/skigebiete/massif-des-brasses-4450
+85,Gspon,169,10146.7,Staldenried – Gspon,cable_car,46.229213,7.884795,Geschlossen,Wallis,https://www.magicpass.ch/de/skigebiete/gspon-2768
+86,Espace Dent-Blanche (Arolla),171,10272.9,Fontanesses 2,surface_lift,46.02022588167644,7.481115460395813,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/espace-dent-blanche-arolla-118
+87,Visperterminen,171,10283.2,Giw,chairlift,46.25828554329527,7.90441632270813,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/visperterminen-2780
+88,Moosalp,173,10404,Pinocchio-Lift (nur Skischule),cord_lift,46.2765512,7.82453746,Geschlossen,Wallis,https://www.magicpass.ch/de/skigebiete/moosalp-2774
+89,Le Grand-Bornand,179,10732.4,Le Rosay,gondola_lift,45.944963,6.434927,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/le-grand-bornand-4448
+90,Saas-Fee,184,11059.6,L • Spielboden 1. Sektion,gondola_lift,46.102364,7.926006,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/saas-fee-600
+91,Saas-Almagell,185,11070.3,Pinoccio-Lift zum Berg,surface_lift,46.094362,7.959058,Offen,Wallis,https://www.magicpass.ch/de/skigebiete/saas-almagell-5714
+92,Praz de Lys – Sommand,189,11313.6,Haut-Fleury,chairlift,46.147929,6.584295,Offen,Frankreich,https://www.magicpass.ch/de/skigebiete/praz-de-lys-sommand-4454
+93,San Domenico,222,13290.5,San Domenico - Casa Rossa,chairlift,46.250648,8.191098,Offen,Italien,https://www.magicpass.ch/de/skigebiete/san-domenico-3613
+94,Domobianca,234,14065.8,Motti,chairlift,46.10261,8.256221,Geschlossen,Italien,https://www.magicpass.ch/de/skigebiete/domobianca-5520
+95,Devero,243,14591.5,Cazzola 3,surface_lift,46.301321,8.251551,Geschlossen,Italien,https://www.magicpass.ch/de/skigebiete/devero-3614

@@ -8,14 +8,18 @@
     :root {
       color-scheme: light;
       --bg: #f4f7fb;
-      --card: #ffffff;
+      --surface: #ffffff;
       --text: #172033;
-      --muted: #5d6b82;
+      --muted: #64748b;
       --primary: #0b5cad;
       --primary-dark: #083f77;
+      --accent: #e8f1fb;
       --open: #147d3f;
+      --open-bg: #e8f5ec;
       --closed: #b42318;
-      --border: #dce4ef;
+      --closed-bg: #fdecea;
+      --border: #dbe4ef;
+      --shadow: 0 10px 30px rgba(23, 32, 51, .06);
     }
     * { box-sizing: border-box; }
     body {
@@ -25,114 +29,283 @@
       color: var(--text);
       line-height: 1.45;
     }
+    button, input, select { font: inherit; }
+    .container { width: min(1180px, calc(100% - 2rem)); margin: 0 auto; }
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: white;
-      padding: 2.5rem 1.25rem 2rem;
+      padding: 2.25rem 0 1.75rem;
     }
-    .container { max-width: 1180px; margin: 0 auto; }
-    h1 { margin: 0 0 .4rem; font-size: clamp(1.7rem, 4vw, 2.6rem); }
-    h2 { margin: 2rem 0 1rem; font-size: 1.45rem; }
-    h3 { margin: 0; font-size: 1.15rem; }
+    .eyebrow {
+      margin: 0 0 .35rem;
+      color: #bfdbfe;
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    h1 { margin: 0; font-size: clamp(1.7rem, 4vw, 2.6rem); }
+    h2 { margin: 0; font-size: 1.35rem; }
+    h3 { margin: 0; font-size: 1.1rem; }
+    h4 { margin: 1rem 0 .5rem; font-size: .95rem; }
     p { margin: .35rem 0; }
     .muted { color: var(--muted); }
     header .muted { color: #dbeafe; }
+    .subtitle { max-width: 760px; margin-top: .55rem; }
     .summary {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: .8rem;
-      margin-top: 1.4rem;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: .75rem;
+      margin-top: 1.5rem;
     }
-    .summary div {
+    .summary-item {
       background: rgba(255,255,255,.12);
       border: 1px solid rgba(255,255,255,.25);
-      border-radius: .8rem;
-      padding: .75rem .9rem;
+      border-radius: .9rem;
+      padding: .85rem 1rem;
     }
-    main { padding: 0 1.25rem 2.5rem; }
+    .summary-item strong { display: block; font-size: 1.35rem; }
+    .summary-item span { color: #dbeafe; font-size: .85rem; }
+    main { padding: 1.5rem 0 2.5rem; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin: 1.75rem 0 .9rem;
+    }
+    .section-head p { margin: .2rem 0 0; }
+    .count { color: var(--muted); font-size: .9rem; white-space: nowrap; }
+    .filters {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+    }
+    .filters .section-head { margin: 0 0 1rem; }
+    .filter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: .85rem;
+    }
+    .filter-grid label {
+      display: grid;
+      gap: .35rem;
+      color: var(--muted);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+    .filter-grid input, .filter-grid select {
+      width: 100%;
+      padding: .65rem .75rem;
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      background: white;
+      color: var(--text);
+    }
+    .filter-grid input:focus, .filter-grid select:focus, .button:focus {
+      outline: 3px solid rgba(11, 92, 173, .18);
+      border-color: var(--primary);
+    }
+    .filter-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    .filter-actions .muted { font-size: .88rem; }
+    .button {
+      border: 1px solid var(--border);
+      background: white;
+      color: var(--primary-dark);
+      border-radius: .65rem;
+      padding: .55rem .85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .button:hover { background: var(--accent); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1rem;
     }
     .card {
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 1rem;
       padding: 1rem;
       box-shadow: 0 4px 18px rgba(23, 32, 51, .05);
     }
     .card-head { display: flex; justify-content: space-between; gap: .75rem; align-items: start; }
-    .rank { color: var(--muted); font-weight: 700; }
-    .drive { font-size: 1.5rem; font-weight: 800; color: var(--primary-dark); white-space: nowrap; }
+    .destination-title { display: flex; gap: .65rem; align-items: start; }
+    .destination-title p { margin: .2rem 0 0; font-size: .85rem; }
+    .rank {
+      display: inline-grid;
+      place-items: center;
+      min-width: 2rem;
+      height: 2rem;
+      border-radius: .6rem;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: .85rem;
+    }
+    .drive { text-align: right; color: var(--primary-dark); white-space: nowrap; }
+    .drive strong { display: block; font-size: 1.6rem; line-height: 1; }
+    .drive span { color: var(--muted); font-size: .75rem; }
+    .badges { display: flex; gap: .4rem; flex-wrap: wrap; margin: .85rem 0; }
     .badge {
       display: inline-block;
       border-radius: 999px;
-      padding: .15rem .55rem;
+      padding: .2rem .6rem;
       font-size: .78rem;
       font-weight: 700;
-      color: white;
-      background: var(--muted);
     }
-    .badge.open { background: var(--open); }
-    .badge.closed { background: var(--closed); }
+    .badge.open { color: var(--open); background: var(--open-bg); }
+    .badge.closed { color: var(--closed); background: var(--closed-bg); }
+    .badge.neutral { color: var(--muted); background: #eef2f7; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .5rem;
+      margin: .85rem 0;
+    }
+    .metrics div { background: #f8fafc; border-radius: .65rem; padding: .55rem .65rem; }
+    .metrics span { display: block; color: var(--muted); font-size: .75rem; }
+    .metrics strong { display: block; margin-top: .15rem; font-size: .95rem; }
+    .details { border-top: 1px solid var(--border); padding-top: .7rem; }
+    .details summary { cursor: pointer; color: var(--primary); font-weight: 700; }
     .facts { margin: .8rem 0; padding: 0; list-style: none; }
-    .facts li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--border); padding: .25rem 0; }
+    .facts li {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      border-bottom: 1px dashed var(--border);
+      padding: .3rem 0;
+    }
     .facts li span:first-child { color: var(--muted); }
     .facts li span:last-child { text-align: right; font-weight: 600; }
-    table { width: 100%; border-collapse: collapse; font-size: .88rem; }
-    th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: top; }
-    th { color: var(--muted); font-weight: 700; }
-    .forecast { margin-top: .8rem; }
-    .forecast summary { cursor: pointer; font-weight: 700; color: var(--primary); }
-    .links { margin-top: .8rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+    .links { display: flex; gap: .8rem; flex-wrap: wrap; margin: .8rem 0; }
+    .links:empty { display: none; }
     a { color: var(--primary); }
-    .toolbar { display: flex; gap: .75rem; align-items: center; flex-wrap: wrap; margin-bottom: .8rem; }
-    input {
-      width: min(100%, 380px);
-      padding: .65rem .8rem;
-      border: 1px solid var(--border);
-      border-radius: .6rem;
-      font: inherit;
-      background: white;
+    .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+    th, td { text-align: left; padding: .65rem .7rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: .78rem;
+      letter-spacing: .04em;
+      text-transform: uppercase;
     }
-    .table-wrap { overflow-x: auto; background: white; border: 1px solid var(--border); border-radius: .8rem; }
-    footer { padding: 1.5rem 1.25rem 2.5rem; color: var(--muted); font-size: .9rem; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f8fafc; }
+    .numeric { white-space: nowrap; }
+    .empty { color: var(--muted); }
+    footer { padding: 1.5rem 0 2.5rem; color: var(--muted); font-size: .9rem; }
     footer .container { border-top: 1px solid var(--border); padding-top: 1rem; }
     .error { color: var(--closed); font-weight: 700; }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 1.25rem); }
+      header { padding: 1.75rem 0 1.5rem; }
+      .section-head { align-items: start; flex-direction: column; gap: .25rem; }
+      .grid { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container">
+      <p class="eyebrow">Magic Pass Dashboard</p>
       <h1>Top Magic Pass – ab Steffisburg</h1>
-      <p class="muted">Echte OSRM-Fahrzeiten auf OpenStreetMap-Daten · Top 10 mit aktuellen Magic-Pass- und Wetterdaten</p>
+      <p class="subtitle muted">Echte OSRM-Fahrzeiten auf OpenStreetMap-Daten · Top 10 mit aktuellen Magic-Pass- und Wetterdaten</p>
       <div class="summary" id="summary"></div>
     </div>
   </header>
 
   <main class="container">
-    <h2>Top 10 – schnellste erreichbare Magic-Pass-Ziele</h2>
-    <div class="grid" id="top10"></div>
+    <section class="filters" aria-labelledby="filter-title">
+      <div class="section-head">
+        <div>
+          <h2 id="filter-title">Filter</h2>
+          <p class="muted">Top 10 und vollständige Liste gemeinsam filtern.</p>
+        </div>
+      </div>
+      <form id="filters">
+        <div class="filter-grid">
+          <label>Suche
+            <input id="filter-search" type="search" placeholder="Name, Ziel oder Kanton" autocomplete="off">
+          </label>
+          <label>Status
+            <select id="filter-status">
+              <option value="all">Alle Status</option>
+              <option value="offen">Nur offen</option>
+              <option value="geschlossen">Nur geschlossen</option>
+            </select>
+          </label>
+          <label>Anlagen
+            <select id="filter-lifts">
+              <option value="all">Alle Anlagen</option>
+              <option value="open">mind. 1 Anlage/Strecke offen</option>
+            </select>
+          </label>
+          <label>Pisten
+            <select id="filter-pistes">
+              <option value="all">Alle Pisten</option>
+              <option value="open">Nur geöffnete Pisten</option>
+            </select>
+          </label>
+          <label>Mindest-Pistenkilometer
+            <input id="filter-min-piste" type="number" min="0" step="0.5" inputmode="decimal" placeholder="z. B. 5">
+          </label>
+          <label>Maximale Fahrzeit (Min.)
+            <input id="filter-max-drive" type="number" min="0" step="1" inputmode="numeric" placeholder="z. B. 30">
+          </label>
+        </div>
+        <div class="filter-actions">
+          <span class="muted" id="filter-count" aria-live="polite"></span>
+          <button class="button" type="button" id="reset-filters">Filter zurücksetzen</button>
+        </div>
+      </form>
+    </section>
 
-    <h2>Alle Magic-Pass-Destinationen</h2>
-    <div class="toolbar">
-      <input id="search" type="search" placeholder="Skigebiet oder Ziel filtern …" aria-label="Liste filtern">
-      <span class="muted" id="count"></span>
-    </div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>#</th><th>Skigebiet</th><th>Fahrzeit</th><th>Zielstandort</th><th>Status</th><th>Kanton</th></tr>
-        </thead>
-        <tbody id="all-rows"></tbody>
-      </table>
-    </div>
+    <section aria-labelledby="top10-title">
+      <div class="section-head">
+        <div>
+          <h2 id="top10-title">Top 10 – schnellste erreichbare Ziele</h2>
+          <p class="muted">Kompakte Übersicht mit Details und 5-Tage-Vorhersage.</p>
+        </div>
+        <span class="count" id="top10-count"></span>
+      </div>
+      <div class="grid" id="top10"></div>
+    </section>
+
+    <section aria-labelledby="all-title">
+      <div class="section-head">
+        <div>
+          <h2 id="all-title">Alle Magic-Pass-Destinationen</h2>
+          <p class="muted">Fahrzeiten, Status und offene Pisten auf einen Blick.</p>
+        </div>
+        <span class="count" id="all-count"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>#</th><th>Skigebiet / Ziel</th><th>Fahrzeit</th><th>Pisten offen</th><th>Anlagen offen</th><th>Status</th><th>Kanton</th></tr>
+          </thead>
+          <tbody id="all-rows"></tbody>
+        </table>
+      </div>
+    </section>
   </main>
 
   <footer>
     <div class="container">
-      <p><strong>Methode:</strong> Startkoordinate per Photon/OpenStreetMap geocodiert. Fahrzeiten mit OSRM (Profil <code>driving</code>) zu 636 offiziellen Lift-/Parkplatz-Koordinaten aus der Magic-Pass-Karte berechnet. Pro Destination wird der schnellste Zielstandort angezeigt. OSRM snappt Ziele auf das nächste befahrbare Straßennetz.</p>
+      <p><strong>Methode:</strong> Startregion per Photon/OpenStreetMap geocodiert. Fahrzeiten mit OSRM (Profil <code>driving</code>) zu 636 offiziellen Lift-/Parkplatz-Koordinaten aus der Magic-Pass-Karte berechnet. Pro Destination wird der schnellste Zielstandort angezeigt. OSRM snappt Ziele auf das nächste befahrbare Straßennetz.</p>
       <p><strong>Datenstand:</strong> 19.12.2026. Offizielle Status-, Pisten- und Wetterdaten von Magic Pass; Modell-Schneehöhen und zusätzliche Wetterdetails von Open-Meteo. Fehlende offizielle Schnee- oder Pistenmeldungen werden als „k. A.“ gekennzeichnet.</p>
       <p>
         <a href="https://map.magicpass.ch/de/skigebiet">Magic-Pass-Karte</a> ·
@@ -154,93 +327,162 @@
       .replaceAll("'", '&#039;');
 
     const value = (v, suffix = '') => v === null || v === undefined || v === '' ? 'k. A.' : `${escapeHtml(v)}${suffix}`;
-    const statusBadge = (status) => {
-      const open = String(status || '').toLowerCase() === 'offen' || String(status || '').toLowerCase() === 'open';
-      return `<span class="badge ${open ? 'open' : 'closed'}">${escapeHtml(status || 'k. A.')}</span>`;
+    const number = (v) => Number.isFinite(Number(v)) ? Number(v) : 0;
+    const isOpen = (status) => ['offen', 'open'].includes(String(status || '').toLowerCase());
+    const isClosed = (status) => ['geschlossen', 'closed'].includes(String(status || '').toLowerCase());
+    const badge = (label, tone = 'neutral') => `<span class="badge ${tone}">${escapeHtml(label)}</span>`;
+    const statusBadge = (status) => badge(status || 'k. A.', isOpen(status) ? 'open' : isClosed(status) ? 'closed' : 'neutral');
+    const slopesBadge = (status) => {
+      const normalized = String(status || '').toLowerCase();
+      const open = normalized === 'open';
+      const closed = ['close', 'closed', 'geschlossen'].includes(normalized);
+      return badge(open ? 'Pisten offen' : closed ? 'Pisten geschlossen' : 'Pisten k. A.', open ? 'open' : closed ? 'closed' : 'neutral');
     };
+    const hasOpenPistes = (d) => number(d.openPisteKm) > 0 || String(d.slopesStatus || '').toLowerCase() === 'open';
 
     function fact(label, content) {
       return `<li><span>${escapeHtml(label)}</span><span>${content}</span></li>`;
     }
 
     function renderSummary(data) {
-      const openTop = data.top10.filter(d => String(d.status).toLowerCase() === 'offen').length;
+      const openTop = data.top10.filter(d => isOpen(d.status)).length;
+      const openPisteKm = Math.round(data.top10.reduce((sum, d) => sum + number(d.openPisteKm), 0) * 10) / 10;
       document.getElementById('summary').innerHTML = `
-        <div><strong>Start</strong><br><span class="muted">${escapeHtml(data.start.region)}</span></div>
-        <div><strong>Routing</strong><br><span class="muted">OSRM / OpenStreetMap</span></div>
-        <div><strong>Datenbasis</strong><br><span class="muted">${data.allDestinations.length} Destinationen · 636 Ziele</span></div>
-        <div><strong>Top 10 aktuell offen</strong><br><span class="muted">${openTop} von ${data.top10.length}</span></div>`;
+        <div class="summary-item"><strong>${escapeHtml(data.start.region)}</strong><span>Startregion</span></div>
+        <div class="summary-item"><strong>${data.allDestinations.length}</strong><span>Destinationen</span></div>
+        <div class="summary-item"><strong>${openTop} / ${data.top10.length}</strong><span>Top 10 geöffnet</span></div>
+        <div class="summary-item"><strong>${openPisteKm} km</strong><span>Pisten offen in Top 10</span></div>`;
     }
 
-    function renderTop10(data) {
-      document.getElementById('top10').innerHTML = data.top10.map(d => {
-        const officialCount = d.snowReport && d.snowReport.pisteCount;
-        const pisteCount = officialCount ? `${escapeHtml(officialCount)} (Snowreport)` : `${value(d.mapSlopeCount)} (Karteninventar)`;
-        const officialSnow = d.snowReport && d.snowReport.snowHeightCm !== null && d.snowReport.snowHeightCm !== undefined
-          ? `${escapeHtml(d.snowReport.snowHeightCm)} cm (offiziell)`
-          : 'keine offizielle Schneehöhenmeldung';
-        const modelSnow = d.current && d.current.modelSnowDepthCm !== null && d.current.modelSnowDepthCm !== undefined
-          ? `Modell Open-Meteo: ${escapeHtml(d.current.modelSnowDepthCm)} cm am Zielstandort`
-          : '';
-        const forecastRows = (d.forecast5d || []).map(day => `
+    function destinationCard(d) {
+      const officialCount = d.snowReport && d.snowReport.pisteCount;
+      const pisteCount = officialCount !== null && officialCount !== undefined
+        ? `${escapeHtml(officialCount)} (Snowreport)`
+        : `${value(d.mapSlopeCount)} (Karteninventar)`;
+      const officialSnow = d.snowReport && d.snowReport.snowHeightCm !== null && d.snowReport.snowHeightCm !== undefined
+        ? `${escapeHtml(d.snowReport.snowHeightCm)} cm (offiziell)`
+        : 'keine offizielle Schneehöhenmeldung';
+      const modelSnow = d.current && d.current.modelSnowDepthCm !== null && d.current.modelSnowDepthCm !== undefined
+        ? `Modell Open-Meteo: ${escapeHtml(d.current.modelSnowDepthCm)} cm am Zielstandort`
+        : '';
+      const avalanche = d.avalanche === null || d.avalanche === undefined || d.avalanche === ''
+        ? 'k. A.'
+        : `${escapeHtml(d.avalanche)}/5`;
+      const forecastRows = (d.forecast5d || []).length
+        ? d.forecast5d.map(day => `
           <tr>
-            <td>${escapeHtml(day.date)}</td>
+            <td>${escapeHtml([day.dayLabel, day.date].filter(Boolean).join(' '))}</td>
             <td>${escapeHtml(day.condition || 'k. A.')}</td>
-            <td>${value(day.tminC)}–${value(day.tmaxC)} °C</td>
-            <td>${value(day.snowfallCm, ' cm')}</td>
-          </tr>`).join('');
-        return `
-          <article class="card">
-            <div class="card-head">
+            <td class="numeric">${value(day.tminC)}–${value(day.tmaxC)} °C</td>
+            <td class="numeric">${value(day.snowfallCm, ' cm')}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="4" class="empty">Keine Vorhersage verfügbar</td></tr>';
+      const subtitle = [d.canton, d.targetService].filter(Boolean).join(' · ');
+      return `
+        <article class="card">
+          <div class="card-head">
+            <div class="destination-title">
+              <span class="rank">#${escapeHtml(d.rank)}</span>
               <div>
-                <div class="rank">Rang ${d.rank}</div>
                 <h3>${escapeHtml(d.name)}</h3>
-                <div class="muted">${escapeHtml(d.targetService || '')}</div>
+                <p class="muted">${escapeHtml(subtitle)}</p>
               </div>
-              <div class="drive">${d.driveMinutes} Min</div>
             </div>
-            <p>${statusBadge(d.status)} ${d.slopesStatus ? `<span class="muted">Pisten: ${escapeHtml(d.slopesStatus)}</span>` : ''}</p>
+            <div class="drive"><strong>${escapeHtml(d.driveMinutes)}</strong><span>Min. Fahrzeit</span></div>
+          </div>
+          <div class="badges">${statusBadge(d.status)} ${slopesBadge(d.slopesStatus)}</div>
+          <div class="metrics">
+            <div><span>Pisten offen</span><strong>${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km</strong></div>
+            <div><span>Anlagen offen</span><strong>${value(d.liftsOpen)} / ${value(d.liftsTotal)}</strong></div>
+            <div><span>Aktuell</span><strong>${d.current ? value(d.current.temperatureC, ' °C') : 'k. A.'}</strong></div>
+          </div>
+          <div class="links">
+            ${d.officialUrl ? `<a href="${escapeHtml(d.officialUrl)}" target="_blank" rel="noopener">Magic Pass</a>` : ''}
+            ${d.bulletin ? `<a href="${escapeHtml(d.bulletin)}" target="_blank" rel="noopener">Snowreport</a>` : ''}
+          </div>
+          <details class="details">
+            <summary>Details, Schnee & Vorhersage</summary>
             <ul class="facts">
-              ${fact('Anlagen offen/total', `${value(d.liftsOpen)} / ${value(d.liftsTotal)}`)}
-              ${fact('Pisten offen/total', `${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km`)}
               ${fact('Pistenanzahl', pisteCount)}
               ${fact('Höhe', value(d.altitude))}
-              ${fact('Lawinenstufe', d.avalanche ? `${escapeHtml(d.avalanche)}/5` : 'k. A.')}
-              ${fact('Aktuell', d.current ? `${value(d.current.temperatureC, ' °C')} · ${escapeHtml(d.current.condition || 'k. A.')}` : 'k. A.')}
+              ${fact('Lawinenstufe', avalanche)}
               ${fact('Wind', d.current && d.current.windspeed ? `${escapeHtml(d.current.windspeed)} ${escapeHtml(d.current.winddir || '')}` : 'k. A.')}
+              ${fact('Aktuell', d.current ? `${value(d.current.temperatureC, ' °C')} · ${escapeHtml(d.current.condition || 'k. A.')}` : 'k. A.')}
               ${fact('Schnee', officialSnow)}
             </ul>
             ${modelSnow ? `<p class="muted">${modelSnow}</p>` : ''}
-            <details class="forecast">
-              <summary>5-Tage-Vorhersage</summary>
+            <h4>5-Tage-Vorhersage</h4>
+            <div class="table-wrap">
               <table>
                 <thead><tr><th>Datum</th><th>Wetter</th><th>Temp.</th><th>Neuschnee</th></tr></thead>
                 <tbody>${forecastRows}</tbody>
               </table>
-            </details>
-            <div class="links">
-              ${d.officialUrl ? `<a href="${escapeHtml(d.officialUrl)}" target="_blank" rel="noopener">Magic Pass</a>` : ''}
-              ${d.bulletin ? `<a href="${escapeHtml(d.bulletin)}" target="_blank" rel="noopener">Snowreport</a>` : ''}
             </div>
-          </article>`;
-      }).join('');
+          </details>
+        </article>`;
     }
 
-    function renderAll(data, filter = '') {
-      const q = filter.trim().toLowerCase();
-      const rows = data.allDestinations.filter(d =>
-        !q || `${d.name} ${d.targetService} ${d.canton}`.toLowerCase().includes(q)
-      );
-      document.getElementById('count').textContent = `${rows.length} von ${data.allDestinations.length}`;
-      document.getElementById('all-rows').innerHTML = rows.map(d => `
-        <tr>
-          <td>${d.rank}</td>
-          <td>${escapeHtml(d.name)}</td>
-          <td>${d.driveMinutes} Min</td>
-          <td>${escapeHtml(d.targetService || '')}</td>
-          <td>${statusBadge(d.status)}</td>
-          <td>${escapeHtml(d.canton || '')}</td>
-        </tr>`).join('');
+    function renderTop10(items, total) {
+      document.getElementById('top10-count').textContent = `${items.length} von ${total}`;
+      document.getElementById('top10').innerHTML = items.length
+        ? items.map(destinationCard).join('')
+        : '<p class="empty">Keine Top-10-Ziele entsprechen den Filtern.</p>';
+    }
+
+    function renderAll(items, total) {
+      document.getElementById('all-count').textContent = `${items.length} von ${total}`;
+      document.getElementById('all-rows').innerHTML = items.length
+        ? items.map(d => `
+          <tr>
+            <td>${escapeHtml(d.rank)}</td>
+            <td><strong>${escapeHtml(d.name)}</strong><br><span class="muted">${escapeHtml(d.targetService || '')}</span></td>
+            <td class="numeric">${escapeHtml(d.driveMinutes)} Min</td>
+            <td class="numeric">${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km</td>
+            <td class="numeric">${value(d.liftsOpen)} / ${value(d.liftsTotal)}</td>
+            <td>${statusBadge(d.status)}</td>
+            <td>${escapeHtml(d.canton || '')}</td>
+          </tr>`).join('')
+        : '<tr><td colspan="7" class="empty">Keine Destinationen entsprechen den Filtern.</td></tr>';
+    }
+
+    function numberInput(id) {
+      const raw = document.getElementById(id).value;
+      if (raw === '') return null;
+      const parsed = Number(raw);
+      return Number.isFinite(parsed) ? parsed : null;
+    }
+
+    function readFilters() {
+      const minPiste = numberInput('filter-min-piste');
+      const maxDrive = numberInput('filter-max-drive');
+      return {
+        q: document.getElementById('filter-search').value.trim().toLowerCase(),
+        status: document.getElementById('filter-status').value,
+        lifts: document.getElementById('filter-lifts').value,
+        pistes: document.getElementById('filter-pistes').value,
+        minPiste: minPiste === null ? 0 : Math.max(0, minPiste),
+        maxDrive: maxDrive === null ? Infinity : Math.max(0, maxDrive)
+      };
+    }
+
+    function matches(d, filters) {
+      if (filters.q && !`${d.name} ${d.targetService} ${d.canton}`.toLowerCase().includes(filters.q)) return false;
+      if (filters.status === 'offen' && !isOpen(d.status)) return false;
+      if (filters.status === 'geschlossen' && !isClosed(d.status)) return false;
+      if (filters.lifts === 'open' && number(d.liftsOpen) < 1) return false;
+      if (filters.pistes === 'open' && !hasOpenPistes(d)) return false;
+      if (number(d.openPisteKm) < filters.minPiste) return false;
+      if (number(d.driveMinutes) > filters.maxDrive) return false;
+      return true;
+    }
+
+    function render(data) {
+      const filters = readFilters();
+      const topItems = data.top10.filter(d => matches(d, filters));
+      const allItems = data.allDestinations.filter(d => matches(d, filters));
+      renderTop10(topItems, data.top10.length);
+      renderAll(allItems, data.allDestinations.length);
+      document.getElementById('filter-count').textContent = `${topItems.length} von ${data.top10.length} Top-Zielen · ${allItems.length} von ${data.allDestinations.length} Destinationen`;
     }
 
     fetch('data/dashboard-data.json')
@@ -250,12 +492,19 @@
       })
       .then(data => {
         renderSummary(data);
-        renderTop10(data);
-        renderAll(data);
-        document.getElementById('search').addEventListener('input', event => renderAll(data, event.target.value));
+        const form = document.getElementById('filters');
+        form.addEventListener('input', () => render(data));
+        form.addEventListener('change', () => render(data));
+        document.getElementById('reset-filters').addEventListener('click', () => {
+          form.reset();
+          render(data);
+        });
+        render(data);
       })
       .catch(error => {
-        document.getElementById('top10').innerHTML = `<p class="error">Daten konnten nicht geladen werden: ${escapeHtml(error.message)}</p>`;
+        const message = `Daten konnten nicht geladen werden: ${escapeHtml(error.message)}`;
+        document.getElementById('top10').innerHTML = `<p class="error">${message}</p>`;
+        document.getElementById('all-rows').innerHTML = `<tr><td colspan="7" class="error">${message}</td></tr>`;
       });
   </script>
 </body>

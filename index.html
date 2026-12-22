@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Top Magic Pass – ab Steffisburg</title>
+  <title>Top Magic Pass</title>
   <style>
     :root {
       color-scheme: light;
@@ -22,6 +22,7 @@
       --shadow: 0 6px 20px rgba(23, 32, 51, .05);
     }
     * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
     body {
       margin: 0;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -33,6 +34,7 @@
     .container { width: min(1600px, calc(100% - 2rem)); margin: 0 auto; }
     header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: white; padding: .65rem 0; }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: .65rem 1.25rem; flex-wrap: wrap; }
+    .header-side { display: grid; gap: .4rem; justify-items: end; }
     h1 { margin: 0; font-size: clamp(1.15rem, 2vw, 1.55rem); }
     h2 { margin: 0; font-size: 1.05rem; }
     h4 { margin: 0 0 .4rem; font-size: .82rem; }
@@ -40,7 +42,7 @@
     .muted { color: var(--muted); }
     header .muted { color: #dbeafe; }
     .subtitle { margin-top: .15rem; font-size: .8rem; }
-    .summary { display: flex; gap: .4rem; flex-wrap: wrap; }
+    .summary { display: flex; gap: .4rem; flex-wrap: wrap; justify-content: flex-end; }
     .summary-item {
       display: flex;
       align-items: baseline;
@@ -52,11 +54,28 @@
     }
     .summary-item strong { font-size: .95rem; }
     .summary-item span { color: #dbeafe; font-size: .7rem; }
+    .header-actions { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; justify-content: flex-end; }
+    .routing-status { color: #dbeafe; font-size: .72rem; }
+    .start-button {
+      max-width: 340px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      border: 1px solid rgba(255,255,255,.35);
+      border-radius: .45rem;
+      background: rgba(255,255,255,.12);
+      color: white;
+      padding: .35rem .55rem;
+      font-size: .75rem;
+      cursor: pointer;
+    }
+    .start-button:hover { background: rgba(255,255,255,.22); }
     main { padding: .75rem 0 1.5rem; }
     .filters { background: var(--surface); border: 1px solid var(--border); border-radius: .75rem; padding: .6rem; box-shadow: var(--shadow); }
+    .filter-caption { margin-bottom: .35rem; color: var(--muted); font-size: .72rem; font-weight: 700; }
     .filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: .5rem; }
     .filter-grid label { display: grid; gap: .2rem; color: var(--muted); font-size: .72rem; font-weight: 700; }
-    .filter-grid input, .filter-grid select {
+    .filter-grid input, .filter-grid select, .modal-card input, .all-search {
       width: 100%;
       padding: .42rem .5rem;
       border: 1px solid var(--border);
@@ -64,7 +83,7 @@
       background: white;
       color: var(--text);
     }
-    .filter-grid input:focus, .filter-grid select:focus, .button:focus, .details-toggle:focus {
+    .filter-grid input:focus, .filter-grid select:focus, .button:focus, .details-trigger:focus, .start-button:focus, .modal-card input:focus, .all-search:focus {
       outline: 3px solid rgba(11, 92, 173, .18);
       border-color: var(--primary);
     }
@@ -81,13 +100,17 @@
       cursor: pointer;
     }
     .button:hover { background: var(--accent); }
+    .button.primary { background: var(--primary); border-color: var(--primary); color: white; }
+    .button:disabled { cursor: wait; opacity: .65; }
     .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem; margin: .85rem 0 .45rem; }
     .section-head p { margin: 0; font-size: .75rem; }
     .count { color: var(--muted); font-size: .75rem; white-space: nowrap; }
+    .list-actions { display: flex; align-items: center; gap: .5rem; }
+    .all-search { width: 220px; font-size: .78rem; }
     .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: .65rem; }
     table { width: 100%; border-collapse: collapse; font-size: .82rem; }
     .top10-table { min-width: 980px; }
-    .all-table { min-width: 800px; }
+    .all-table { min-width: 760px; }
     th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { background: #f8fafc; color: var(--muted); font-size: .68rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
     tbody tr:last-child td { border-bottom: 0; }
@@ -103,30 +126,48 @@
     .badge.closed { color: var(--closed); background: var(--closed-bg); }
     .badge.neutral { color: var(--muted); background: #eef2f7; }
     .numeric { white-space: nowrap; }
-    .details-toggle { border: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
-    .details-toggle:hover { text-decoration: underline; }
-    .details-row td { background: #f8fafc; padding: .65rem .75rem; }
-    .details-content { display: grid; grid-template-columns: minmax(220px, 1fr) minmax(320px, 2fr); gap: 1rem; }
-    .facts { margin: 0; padding: 0; list-style: none; }
+    .details-trigger { border: 0; background: none; color: var(--primary); font: inherit; font-weight: 700; cursor: pointer; padding: 0; }
+    .details-trigger:hover { text-decoration: underline; }
+    .detail-tooltip {
+      position: fixed;
+      z-index: 1000;
+      width: min(420px, calc(100vw - 1rem));
+      max-height: 70vh;
+      overflow: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: .65rem;
+      box-shadow: 0 12px 35px rgba(23, 32, 51, .18);
+      padding: .75rem;
+    }
+    .detail-tooltip h3 { margin: 0 0 .25rem; font-size: .95rem; }
+    .tooltip-section + .tooltip-section { margin-top: .65rem; }
+    .facts { margin: .45rem 0; padding: 0; list-style: none; }
     .facts li { display: flex; justify-content: space-between; gap: 1rem; border-bottom: 1px dashed var(--border); padding: .25rem 0; }
     .facts li span:first-child { color: var(--muted); }
     .facts li span:last-child { text-align: right; font-weight: 600; }
     .links { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: .55rem; }
     .links a { font-size: .78rem; }
     a { color: var(--primary); }
-    .details-content table { font-size: .75rem; }
-    .details-content th, .details-content td { padding: .3rem .4rem; }
+    .detail-tooltip table { font-size: .75rem; }
+    .detail-tooltip th, .detail-tooltip td { padding: .3rem .4rem; }
     .empty { color: var(--muted); }
     footer { padding: .75rem 0 1.5rem; color: var(--muted); font-size: .78rem; }
     footer .container { border-top: 1px solid var(--border); padding-top: .6rem; }
     .error { color: var(--closed); font-weight: 700; }
+    .modal { position: fixed; inset: 0; z-index: 1100; display: grid; place-items: center; padding: 1rem; background: rgba(15, 23, 42, .55); }
+    .modal-card { width: min(440px, 100%); background: var(--surface); border-radius: .8rem; padding: 1rem; box-shadow: 0 18px 50px rgba(15, 23, 42, .25); }
+    .modal-card h2 { margin-bottom: .35rem; }
+    .modal-card label { display: grid; gap: .35rem; margin-top: .75rem; font-size: .82rem; font-weight: 700; }
+    .modal-actions { display: flex; gap: .5rem; margin-top: .75rem; flex-wrap: wrap; }
     @media (max-width: 800px) {
       .container { width: calc(100% - 1rem); }
-      .header-inner { align-items: flex-start; }
-      .summary { width: 100%; }
+      .header-inner, .header-side { align-items: flex-start; justify-items: start; }
+      .summary, .header-actions { justify-content: flex-start; }
       .filter-grid { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
-      .section-head { align-items: flex-start; flex-direction: column; gap: .15rem; }
-      .details-content { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; gap: .25rem; }
+      .list-actions { width: 100%; }
+      .all-search { width: 100%; }
     }
   </style>
 </head>
@@ -134,16 +175,23 @@
   <header>
     <div class="container header-inner">
       <div>
-        <h1>Top Magic Pass – ab Steffisburg</h1>
+        <h1>Top Magic Pass</h1>
         <p class="subtitle muted">OSRM-Fahrzeiten · Magic-Pass-Status · Wetter</p>
       </div>
-      <div class="summary" id="summary"></div>
+      <div class="header-side">
+        <div class="summary" id="summary"></div>
+        <div class="header-actions">
+          <span id="routing-status" class="routing-status">Routing wird geladen …</span>
+          <button id="change-start" class="start-button" type="button">Startadresse wählen</button>
+        </div>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="filters" aria-label="Filter">
+    <section class="filters" aria-label="Top-10-Filter">
       <form id="filters">
+        <div class="filter-caption">Top-10-Filter</div>
         <div class="filter-grid">
           <label>Suche
             <input id="filter-search" type="search" placeholder="Name, Ziel oder Kanton" autocomplete="off">
@@ -158,13 +206,13 @@
           <label>Anlagen
             <select id="filter-lifts">
               <option value="all">Alle Anlagen</option>
-              <option value="open">mind. 1 Anlage/Strecke offen</option>
+              <option value="open" selected>mind. 1 Anlage/Strecke offen</option>
             </select>
           </label>
           <label>Pisten
             <select id="filter-pistes">
               <option value="all">Alle Pisten</option>
-              <option value="open">Nur geöffnete Pisten</option>
+              <option value="open" selected>Nur geöffnete Pisten</option>
             </select>
           </label>
           <label>Mindest-Pistenkilometer
@@ -176,7 +224,7 @@
         </div>
         <div class="filter-actions">
           <span class="muted" id="filter-count" aria-live="polite"></span>
-          <button class="button" type="button" id="reset-filters">Filter zurücksetzen</button>
+          <button class="button" type="button" id="reset-filters">Top-10-Filter zurücksetzen</button>
         </div>
       </form>
     </section>
@@ -205,12 +253,15 @@
           <h2 id="all-title">Alle Magic-Pass-Destinationen</h2>
           <p class="muted">Fahrzeiten, Status und offene Pisten</p>
         </div>
-        <span class="count" id="all-count"></span>
+        <div class="list-actions">
+          <input id="all-search" class="all-search" type="search" placeholder="Alle Destinationen filtern …" aria-label="Alle Destinationen filtern">
+          <span class="count" id="all-count"></span>
+        </div>
       </div>
       <div class="table-wrap">
         <table class="all-table">
           <thead>
-            <tr><th>#</th><th>Skigebiet / Ziel</th><th>Fahrzeit</th><th>Pisten offen</th><th>Anlagen offen</th><th>Status</th><th>Kanton</th></tr>
+            <tr><th>Skigebiet / Ziel</th><th>Fahrzeit</th><th>Pisten offen</th><th>Anlagen offen</th><th>Status</th><th>Kanton</th><th>Details</th></tr>
           </thead>
           <tbody id="all-rows"></tbody>
         </table>
@@ -220,17 +271,35 @@
 
   <footer>
     <div class="container">
-      <p><strong>Methode:</strong> Startregion per Photon/OpenStreetMap · Routing mit OSRM <code>driving</code> · Daten von Magic Pass und Open-Meteo · Datenstand: 19.12.2026.</p>
+      <p><strong>Daten:</strong> Startadresse über Photon geocodiert und lokal als Cookie gespeichert · Fahrzeiten live mit OSRM · Magic-Pass-/Wetterdaten aus der JSON-Datenquelle.</p>
       <p>
         <a href="https://map.magicpass.ch/de/skigebiet">Magic-Pass-Karte</a> ·
         <a href="https://www.magicpass.ch/de/json-meteo">Status/Wetter</a> ·
         <a href="https://router.project-osrm.org/">OSRM</a> ·
         <a href="https://open-meteo.com/">Open-Meteo</a> ·
-        <a href="data/drive-times-by-destination.csv">CSV Destinationen</a> ·
-        <a href="data/drive-times-all-targets.csv">CSV alle Ziele</a>
+        <a href="https://photon.komoot.io/">Photon</a>
       </p>
     </div>
   </footer>
+
+  <div id="start-modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="start-modal-title">
+      <h2 id="start-modal-title">Startadresse festlegen</h2>
+      <p class="muted">Bitte gib eine Adresse oder einen Ort ein. Die Startadresse wird nur lokal in diesem Browser als Cookie gespeichert.</p>
+      <form id="start-form">
+        <label for="start-input">Adresse oder Ort
+          <input id="start-input" type="text" required autocomplete="street-address" placeholder="Adresse oder Ort eingeben">
+        </label>
+        <p id="start-error" class="error" hidden></p>
+        <div class="modal-actions">
+          <button id="start-submit" class="button primary" type="submit">Start setzen</button>
+          <button id="cancel-start" class="button" type="button" hidden>Abbrechen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="detail-tooltip" class="detail-tooltip" role="tooltip" hidden></div>
 
   <script>
     const escapeHtml = (value) => String(value ?? '')
@@ -259,24 +328,20 @@
       return number(d.driveMinutes) * 60;
     };
     const byDriveTime = (a, b) => driveTimeSeconds(a) - driveTimeSeconds(b) || String(a.name).localeCompare(String(b.name), 'de');
+    const $ = (id) => document.getElementById(id);
+    const STORAGE_KEY = 'mp_start';
+    let currentData = null;
+    let currentStart = null;
+    let detailRegistry = new Map();
+    let routeRequest = 0;
+    let tooltipTrigger = null;
+    let tooltipTimer = null;
 
     function fact(label, content) {
       return `<li><span>${escapeHtml(label)}</span><span>${content}</span></li>`;
     }
 
-    function renderSummary(data, topItems) {
-      const destinations = data.allDestinations || data.top10;
-      const openTop = topItems.filter(d => isOpen(d.status)).length;
-      const openPisteKm = Math.round(topItems.reduce((sum, d) => sum + number(d.openPisteKm), 0) * 10) / 10;
-      document.getElementById('summary').innerHTML = `
-        <div class="summary-item"><strong>${escapeHtml(data.start.region)}</strong><span>Start</span></div>
-        <div class="summary-item"><strong>${destinations.length}</strong><span>Destinationen</span></div>
-        <div class="summary-item"><strong>${openTop} / ${topItems.length}</strong><span>Top 10 offen</span></div>
-        <div class="summary-item"><strong>${openPisteKm} km</strong><span>Pisten in Top 10</span></div>`;
-    }
-
-    function destinationRows(d, index) {
-      const detailsId = `top10-details-${index}`;
+    function detailContent(d) {
       const officialCount = d.snowReport && d.snowReport.pisteCount;
       const pisteCount = officialCount !== null && officialCount !== undefined
         ? `${escapeHtml(officialCount)} (Snowreport)`
@@ -301,6 +366,51 @@
         : '<tr><td colspan="4" class="empty">Keine Vorhersage verfügbar</td></tr>';
       const subtitle = [d.canton, d.targetService].filter(Boolean).join(' · ');
       return `
+        <h3>${escapeHtml(d.name)}</h3>
+        <p class="muted">${escapeHtml(subtitle)}</p>
+        <ul class="facts">
+          ${fact('Pistenanzahl', pisteCount)}
+          ${fact('Höhe', value(d.altitude))}
+          ${fact('Lawinenstufe', avalanche)}
+          ${fact('Wind', d.current && d.current.windspeed ? `${escapeHtml(d.current.windspeed)} ${escapeHtml(d.current.winddir || '')}` : 'k. A.')}
+          ${fact('Aktuell', d.current ? `${value(d.current.temperatureC, ' °C')} · ${escapeHtml(d.current.condition || 'k. A.')}` : 'k. A.')}
+          ${fact('Schnee', officialSnow)}
+        </ul>
+        ${modelSnow ? `<p class="muted">${modelSnow}</p>` : ''}
+        <div class="links">
+          ${d.officialUrl ? `<a href="${escapeHtml(d.officialUrl)}" target="_blank" rel="noopener">Magic Pass</a>` : ''}
+          ${d.bulletin ? `<a href="${escapeHtml(d.bulletin)}" target="_blank" rel="noopener">Snowreport</a>` : ''}
+        </div>
+        <div class="tooltip-section">
+          <h4>5-Tage-Vorhersage</h4>
+          <table>
+            <thead><tr><th>Datum</th><th>Wetter</th><th>Temp.</th><th>Neuschnee</th></tr></thead>
+            <tbody>${forecastRows}</tbody>
+          </table>
+        </div>`;
+    }
+
+    function registerDestination(d) {
+      const id = detailRegistry.size + 1;
+      detailRegistry.set(id, d);
+      return id;
+    }
+
+    function renderSummary(data, topItems) {
+      const destinations = data.allDestinations || data.top10;
+      const openTop = topItems.filter(d => isOpen(d.status)).length;
+      const openPisteKm = Math.round(topItems.reduce((sum, d) => sum + number(d.openPisteKm), 0) * 10) / 10;
+      $('summary').innerHTML = `
+        <div class="summary-item"><strong>${escapeHtml(data.start.address || data.start.region)}</strong><span>Start</span></div>
+        <div class="summary-item"><strong>${destinations.length}</strong><span>Destinationen</span></div>
+        <div class="summary-item"><strong>${openTop} / ${topItems.length}</strong><span>Top 10 offen</span></div>
+        <div class="summary-item"><strong>${openPisteKm} km</strong><span>Pisten in Top 10</span></div>`;
+    }
+
+    function destinationRow(d) {
+      const detailId = registerDestination(d);
+      const subtitle = [d.canton, d.targetService].filter(Boolean).join(' · ');
+      return `
         <tr class="destination-row" data-name="${escapeHtml(d.name)}">
           <td><span class="rank">#${escapeHtml(d.rank)}</span></td>
           <td><span class="destination-name">${escapeHtml(d.name)}</span><span class="destination-meta">${escapeHtml(subtitle)}</span></td>
@@ -309,64 +419,39 @@
           <td class="numeric">${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km</td>
           <td class="numeric">${value(d.liftsOpen)} / ${value(d.liftsTotal)}</td>
           <td class="numeric">${d.current ? value(d.current.temperatureC, ' °C') : 'k. A.'}</td>
-          <td><button class="details-toggle" type="button" aria-expanded="false" aria-controls="${detailsId}">Details</button></td>
-        </tr>
-        <tr class="details-row" id="${detailsId}" hidden>
-          <td colspan="8">
-            <div class="details-content">
-              <div>
-                <ul class="facts">
-                  ${fact('Pistenanzahl', pisteCount)}
-                  ${fact('Höhe', value(d.altitude))}
-                  ${fact('Lawinenstufe', avalanche)}
-                  ${fact('Wind', d.current && d.current.windspeed ? `${escapeHtml(d.current.windspeed)} ${escapeHtml(d.current.winddir || '')}` : 'k. A.')}
-                  ${fact('Aktuell', d.current ? `${value(d.current.temperatureC, ' °C')} · ${escapeHtml(d.current.condition || 'k. A.')}` : 'k. A.')}
-                  ${fact('Schnee', officialSnow)}
-                </ul>
-                ${modelSnow ? `<p class="muted">${modelSnow}</p>` : ''}
-                <div class="links">
-                  ${d.officialUrl ? `<a href="${escapeHtml(d.officialUrl)}" target="_blank" rel="noopener">Magic Pass</a>` : ''}
-                  ${d.bulletin ? `<a href="${escapeHtml(d.bulletin)}" target="_blank" rel="noopener">Snowreport</a>` : ''}
-                </div>
-              </div>
-              <div>
-                <h4>5-Tage-Vorhersage</h4>
-                <table>
-                  <thead><tr><th>Datum</th><th>Wetter</th><th>Temp.</th><th>Neuschnee</th></tr></thead>
-                  <tbody>${forecastRows}</tbody>
-                </table>
-              </div>
-            </div>
-          </td>
+          <td><button class="details-trigger" type="button" data-detail-id="${detailId}" aria-label="Details zu ${escapeHtml(d.name)}">Details</button></td>
         </tr>`;
     }
 
     function renderTop10(items, candidateCount) {
       const possible = Math.min(10, candidateCount);
-      document.getElementById('top10-count').textContent = `${items.length} von ${possible}`;
-      document.getElementById('top10').innerHTML = items.length
-        ? items.map(destinationRows).join('')
+      $('top10-count').textContent = `${items.length} von ${possible}`;
+      $('top10').innerHTML = items.length
+        ? items.map(destinationRow).join('')
         : '<tr><td colspan="8" class="empty">Keine Destinationen entsprechen den Filtern.</td></tr>';
     }
 
     function renderAll(items, total) {
-      document.getElementById('all-count').textContent = `${items.length} von ${total}`;
-      document.getElementById('all-rows').innerHTML = items.length
-        ? items.map(d => `
-          <tr>
-            <td><span class="rank">#${escapeHtml(d.rank)}</span></td>
-            <td><span class="destination-name">${escapeHtml(d.name)}</span><span class="destination-meta">${escapeHtml(d.targetService || '')}</span></td>
-            <td class="numeric">${escapeHtml(d.driveMinutes)} Min</td>
-            <td class="numeric">${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km</td>
-            <td class="numeric">${value(d.liftsOpen)} / ${value(d.liftsTotal)}</td>
-            <td>${statusBadge(d.status)}</td>
-            <td>${escapeHtml(d.canton || '')}</td>
-          </tr>`).join('')
-        : '<tr><td colspan="7" class="empty">Keine Destinationen entsprechen den Filtern.</td></tr>';
+      $('all-count').textContent = `${items.length} von ${total}`;
+      $('all-rows').innerHTML = items.length
+        ? items.map(d => {
+          const detailId = registerDestination(d);
+          return `
+            <tr>
+              <td><span class="destination-name">${escapeHtml(d.name)}</span><span class="destination-meta">${escapeHtml(d.targetService || '')}</span></td>
+              <td class="numeric">${escapeHtml(d.driveMinutes)} Min</td>
+              <td class="numeric">${value(d.openPisteKm)} / ${value(d.totalPisteKm)} km</td>
+              <td class="numeric">${value(d.liftsOpen)} / ${value(d.liftsTotal)}</td>
+              <td>${statusBadge(d.status)}</td>
+              <td>${escapeHtml(d.canton || '')}</td>
+              <td><button class="details-trigger" type="button" data-detail-id="${detailId}" aria-label="Details zu ${escapeHtml(d.name)}">Details</button></td>
+            </tr>`;
+        }).join('')
+        : '<tr><td colspan="7" class="empty">Keine Destinationen entsprechen der Suche.</td></tr>';
     }
 
     function numberInput(id) {
-      const raw = document.getElementById(id).value;
+      const raw = $(id).value;
       if (raw === '') return null;
       const parsed = Number(raw);
       return Number.isFinite(parsed) ? parsed : null;
@@ -376,17 +461,21 @@
       const minPiste = numberInput('filter-min-piste');
       const maxDrive = numberInput('filter-max-drive');
       return {
-        q: document.getElementById('filter-search').value.trim().toLowerCase(),
-        status: document.getElementById('filter-status').value,
-        lifts: document.getElementById('filter-lifts').value,
-        pistes: document.getElementById('filter-pistes').value,
+        q: $('filter-search').value.trim().toLowerCase(),
+        status: $('filter-status').value,
+        lifts: $('filter-lifts').value,
+        pistes: $('filter-pistes').value,
         minPiste: minPiste === null ? 0 : Math.max(0, minPiste),
         maxDrive: maxDrive === null ? Infinity : Math.max(0, maxDrive)
       };
     }
 
+    function matchesQuery(d, q) {
+      return !q || `${d.name} ${d.targetService} ${d.canton}`.toLowerCase().includes(q);
+    }
+
     function matches(d, filters) {
-      if (filters.q && !`${d.name} ${d.targetService} ${d.canton}`.toLowerCase().includes(filters.q)) return false;
+      if (!matchesQuery(d, filters.q)) return false;
       if (filters.status === 'offen' && !isOpen(d.status)) return false;
       if (filters.status === 'geschlossen' && !isClosed(d.status)) return false;
       if (filters.lifts === 'open' && number(d.liftsOpen) < 1) return false;
@@ -397,47 +486,237 @@
     }
 
     function render(data) {
-      const filters = readFilters();
+      detailRegistry = new Map();
       const destinations = data.allDestinations || data.top10;
-      const allItems = destinations
-        .filter(d => matches(d, filters))
-        .sort(byDriveTime);
-      const topItems = allItems.slice(0, 10).map((d, index) => ({ ...d, rank: index + 1 }));
+      const topFilters = readFilters();
+      const topCandidates = destinations.filter(d => matches(d, topFilters)).sort(byDriveTime);
+      const topItems = topCandidates.slice(0, 10).map((d, index) => ({ ...d, rank: index + 1 }));
+      const allQuery = $('all-search').value.trim().toLowerCase();
+      const allItems = destinations.filter(d => matchesQuery(d, allQuery)).sort(byDriveTime);
       renderSummary(data, topItems);
-      renderTop10(topItems, allItems.length);
+      renderTop10(topItems, topCandidates.length);
       renderAll(allItems, destinations.length);
-      document.getElementById('filter-count').textContent = `${allItems.length} von ${destinations.length} Destinationen · Top 10 aus den gefilterten Zielen`;
+      $('filter-count').textContent = `${topItems.length} von ${Math.min(10, topCandidates.length)} Top-Zielen · ${allItems.length} von ${destinations.length} Destinationen`;
     }
 
-    fetch('data/dashboard-data.json')
-      .then(response => {
+    function readStartCookie() {
+      const prefix = `${STORAGE_KEY}=`;
+      const entry = document.cookie.split('; ').find(row => row.startsWith(prefix));
+      if (!entry) return null;
+      try {
+        const parsed = JSON.parse(decodeURIComponent(entry.slice(prefix.length)));
+        if (!Number.isFinite(Number(parsed.lat)) || !Number.isFinite(Number(parsed.lng))) return null;
+        return {
+          address: String(parsed.address || parsed.region || ''),
+          region: String(parsed.region || parsed.address || ''),
+          lat: Number(parsed.lat),
+          lng: Number(parsed.lng)
+        };
+      } catch {
+        return null;
+      }
+    }
+
+    function saveStartCookie(start) {
+      const secure = location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `${STORAGE_KEY}=${encodeURIComponent(JSON.stringify(start))}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
+    }
+
+    function updateStartUI() {
+      const label = currentStart ? currentStart.address || currentStart.region : 'Startadresse wählen';
+      $('change-start').textContent = `Start: ${label}`;
+      $('change-start').title = label;
+    }
+
+    function applyStart(start, persist = false) {
+      currentStart = { ...start };
+      if (currentData) currentData.start = { ...currentData.start, ...currentStart };
+      updateStartUI();
+      if (persist) saveStartCookie(currentStart);
+    }
+
+    function openStartModal(isChange) {
+      $('start-modal').hidden = false;
+      $('start-input').value = currentStart ? currentStart.address || currentStart.region : '';
+      $('start-error').hidden = true;
+      $('cancel-start').hidden = !isChange;
+      $('start-input').focus();
+    }
+
+    function closeStartModal() {
+      $('start-modal').hidden = true;
+    }
+
+    async function geocodeAddress(address) {
+      const response = await fetch(`https://photon.komoot.io/api/?q=${encodeURIComponent(address)}&limit=1`);
+      if (!response.ok) throw new Error(`Photon HTTP ${response.status}`);
+      const result = await response.json();
+      const feature = result.features && result.features[0];
+      if (!feature || !feature.geometry || !Array.isArray(feature.geometry.coordinates)) throw new Error('Adresse nicht gefunden');
+      const [lng, lat] = feature.geometry.coordinates;
+      if (!Number.isFinite(Number(lat)) || !Number.isFinite(Number(lng))) throw new Error('Ungültige Koordinaten');
+      const properties = feature.properties || {};
+      const region = properties.city || properties.town || properties.village || properties.name || address;
+      return { address, region, lat: Number(lat), lng: Number(lng) };
+    }
+
+    async function refreshRoutes() {
+      if (!currentData || !currentStart) return;
+      const request = ++routeRequest;
+      const targets = currentData.allDestinations.filter(d => Number.isFinite(Number(d.targetLat)) && Number.isFinite(Number(d.targetLng)));
+      const status = $('routing-status');
+      status.textContent = 'Live-Routing wird geladen …';
+      if (!targets.length) {
+        status.textContent = 'Keine Routing-Ziele';
+        return;
+      }
+      const coordinates = [
+        `${currentStart.lng},${currentStart.lat}`,
+        ...targets.map(d => `${d.targetLng},${d.targetLat}`)
+      ];
+      try {
+        const response = await fetch(`https://router.project-osrm.org/table/v1/driving/${coordinates.join(';')}?sources=0`);
+        if (!response.ok) throw new Error(`OSRM HTTP ${response.status}`);
+        const result = await response.json();
+        if (result.code !== 'Ok' || !Array.isArray((result.durations || [])[0])) throw new Error(result.message || 'OSRM-Fehler');
+        if (request !== routeRequest) return;
+        const durations = result.durations[0];
+        let updated = 0;
+        targets.forEach((d, index) => {
+          const seconds = durations[index + 1];
+          if (Number.isFinite(seconds)) {
+            d.driveSeconds = seconds;
+            d.driveMinutes = Math.round(seconds / 60);
+            updated += 1;
+          }
+        });
+        if (!updated) throw new Error('Keine Routing-Ergebnisse');
+        status.textContent = 'Live-Routing';
+      } catch (error) {
+        if (request !== routeRequest) return;
+        status.textContent = 'Statische Fahrzeiten';
+        console.warn('Live-Routing nicht verfügbar', error);
+      } finally {
+        if (request === routeRequest && currentData) render(currentData);
+      }
+    }
+
+    function showTooltip(trigger) {
+      const destination = detailRegistry.get(Number(trigger.dataset.detailId));
+      if (!destination) return;
+      clearTimeout(tooltipTimer);
+      tooltipTrigger = trigger;
+      const tooltip = $('detail-tooltip');
+      tooltip.innerHTML = detailContent(destination);
+      tooltip.hidden = false;
+      const rect = trigger.getBoundingClientRect();
+      const box = tooltip.getBoundingClientRect();
+      let left = Math.min(rect.left, window.innerWidth - box.width - 8);
+      let top = rect.bottom + 8;
+      if (top + box.height > window.innerHeight - 8) top = Math.max(8, rect.top - box.height - 8);
+      tooltip.style.left = `${Math.max(8, left)}px`;
+      tooltip.style.top = `${top}px`;
+    }
+
+    function scheduleTooltipHide() {
+      clearTimeout(tooltipTimer);
+      tooltipTimer = setTimeout(() => {
+        $('detail-tooltip').hidden = true;
+        tooltipTrigger = null;
+      }, 150);
+    }
+
+    function showStartError(message) {
+      $('start-error').textContent = message;
+      $('start-error').hidden = false;
+    }
+
+    $('filters').addEventListener('input', () => currentData && render(currentData));
+    $('filters').addEventListener('change', () => currentData && render(currentData));
+    $('all-search').addEventListener('input', () => currentData && render(currentData));
+    $('reset-filters').addEventListener('click', () => {
+      $('filters').reset();
+      $('all-search').value = '';
+      if (currentData) render(currentData);
+    });
+    $('change-start').addEventListener('click', () => openStartModal(Boolean(currentStart)));
+    $('cancel-start').addEventListener('click', closeStartModal);
+    $('start-form').addEventListener('submit', async event => {
+      event.preventDefault();
+      const address = $('start-input').value.trim();
+      if (!address) {
+        showStartError('Bitte gib eine Adresse oder einen Ort ein.');
+        return;
+      }
+      $('start-submit').disabled = true;
+      $('start-error').hidden = true;
+      try {
+        const start = await geocodeAddress(address);
+        applyStart(start, true);
+        closeStartModal();
+        if (currentData) {
+          render(currentData);
+          await refreshRoutes();
+        }
+      } catch (error) {
+        showStartError(error.message || 'Adresse konnte nicht gefunden werden.');
+      } finally {
+        $('start-submit').disabled = false;
+      }
+    });
+    document.addEventListener('mouseover', event => {
+      const trigger = event.target.closest && event.target.closest('.details-trigger');
+      if (trigger) showTooltip(trigger);
+    });
+    document.addEventListener('mouseout', event => {
+      const trigger = event.target.closest && event.target.closest('.details-trigger');
+      if (trigger && !trigger.contains(event.relatedTarget)) scheduleTooltipHide();
+    });
+    document.addEventListener('focusin', event => {
+      const trigger = event.target.closest && event.target.closest('.details-trigger');
+      if (trigger) showTooltip(trigger);
+    });
+    document.addEventListener('focusout', event => {
+      const trigger = event.target.closest && event.target.closest('.details-trigger');
+      if (trigger) scheduleTooltipHide();
+    });
+    document.addEventListener('click', event => {
+      const trigger = event.target.closest && event.target.closest('.details-trigger');
+      if (!trigger) return;
+      event.preventDefault();
+      const tooltip = $('detail-tooltip');
+      if (tooltipTrigger === trigger && !tooltip.hidden) {
+        tooltip.hidden = true;
+        tooltipTrigger = null;
+      } else {
+        showTooltip(trigger);
+      }
+    });
+    $('detail-tooltip').addEventListener('mouseenter', () => clearTimeout(tooltipTimer));
+    $('detail-tooltip').addEventListener('mouseleave', scheduleTooltipHide);
+
+    async function init() {
+      try {
+        const response = await fetch('data/dashboard-data.json', { cache: 'no-store' });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
-        return response.json();
-      })
-      .then(data => {
-        const form = document.getElementById('filters');
-        form.addEventListener('input', () => render(data));
-        form.addEventListener('change', () => render(data));
-        document.getElementById('reset-filters').addEventListener('click', () => {
-          form.reset();
-          render(data);
-        });
-        document.getElementById('top10').addEventListener('click', event => {
-          const button = event.target.closest('.details-toggle');
-          if (!button) return;
-          const details = document.getElementById(button.getAttribute('aria-controls'));
-          const expanded = button.getAttribute('aria-expanded') === 'true';
-          button.setAttribute('aria-expanded', String(!expanded));
-          button.textContent = expanded ? 'Details' : 'Weniger';
-          details.hidden = expanded;
-        });
-        render(data);
-      })
-      .catch(error => {
+        currentData = await response.json();
+        const storedStart = readStartCookie();
+        if (storedStart) {
+          applyStart(storedStart);
+          render(currentData);
+          await refreshRoutes();
+        } else {
+          openStartModal(false);
+        }
+      } catch (error) {
         const message = `Daten konnten nicht geladen werden: ${escapeHtml(error.message)}`;
-        document.getElementById('top10').innerHTML = `<tr><td colspan="8" class="error">${message}</td></tr>`;
-        document.getElementById('all-rows').innerHTML = `<tr><td colspan="7" class="error">${message}</td></tr>`;
-      });
+        $('top10').innerHTML = `<tr><td colspan="8" class="error">${message}</td></tr>`;
+        $('all-rows').innerHTML = `<tr><td colspan="7" class="error">${message}</td></tr>`;
+        $('routing-status').textContent = 'Datenfehler';
+      }
+    }
+
+    init();
   </script>
 </body>
 </html>

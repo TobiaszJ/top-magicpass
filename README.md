@@ -1,28 +1,25 @@
-# Top Magic Pass ab Steffisburg
+# Top Magic Pass
 
-Statisches Dashboard mit echten OSRM-Fahrzeiten von **Steffisburg** zu den Magic-Pass-Destinationen sowie Top-10-Karten mit Pisten-, Schnee- und Wetterdaten.
+Dashboard mit live berechneten OSRM-Fahrzeiten, Startadressen-Cookie, Hover-Details und filterbarer Top 10.
 
 ## Dateien
 
-- `index.html` – Platzsparendes Dashboard mit Filtern, neu berechneter Top 10, kompakter Tabellenübersicht und aufklappbaren Details
-- `data/dashboard-data.json` – aufbereitete Dashboard-Daten
-- `data/drive-times-by-destination.csv` – Fahrzeiten für alle 95 Destinationen
-- `data/drive-times-all-targets.csv` – Fahrzeiten für alle 636 offiziellen Lift-/Parkplatz-Ziele
+- `index.html` – komplettes Frontend mit Live-Routing, Cookie-Startadresse, Tooltips und Filterlogik
+- `data/dashboard-data.json` – statische Magic-Pass-/Wetterdaten und Zielkoordinaten
 
-## Methode
+## Funktion
 
-1. Startregion mit **Photon / OpenStreetMap** geocodiert: `46.772789149572425, 7.611460720750709`.
-2. Zielkoordinaten aus der offiziellen [Magic-Pass-Karte](https://map.magicpass.ch/de/skigebiet) extrahiert.
-3. Fahrzeiten mit **OSRM**, Profil `driving`, berechnet. Pro Destination wird der schnellste offizielle Lift-/Parkplatz-Standort verwendet.
-4. Status, offene Anlagen, offene Pistenkilometer, Lawinenstufe und Wetter von [Magic Pass](https://www.magicpass.ch/de/json-meteo) übernommen.
-5. Zusätzliche Modell-Schneehöhen und Wetterdetails von [Open-Meteo](https://open-meteo.com/).
+1. Beim ersten Zugriff wird eine Startadresse über **Photon** geocodiert und lokal als Cookie gespeichert. Später kann sie geändert werden.
+2. Fahrzeiten werden live über die **OSRM-Table-API** vom Start zu den Zielkoordinaten berechnet.
+3. Die Top 10 wird aus den gefilterten Destinationen neu sortiert. Standardfilter: mind. 1 Anlage/Strecke offen und nur geöffnete Pisten.
+4. Details in der Top 10 und in der Gesamtliste erscheinen als Hover-/Fokus-Tooltip; auf Touch-Geräten per Klick.
+5. Die Gesamtliste hat eine eigene Suche und keine Rangnummerierung.
 
 ## Hinweise
 
-- Datenstand: **19.12.2026**.
-- OSRM snappt Zielkoordinaten auf das nächste befahrbare Straßennetz.
-- Offizielle Schnee- oder Pistenmeldungen, die nicht vorliegen, werden als `k. A.` gekennzeichnet.
-- Modell-Schneehöhen sind keine offiziellen Snowreport-Werte.
+- Magic-Pass-/Wetterdaten werden aus `data/dashboard-data.json` geladen. Für einen gemeinsamen Live-Cache für alle Nutzer wäre ein Backend nötig, da die Magic-Pass-Endpunkte keine CORS-Header senden.
+- OSRM und Photon werden clientseitig live abgerufen. Bei einem OSRM-Fehler werden die in der JSON-Datei enthaltenen Fahrzeiten verwendet.
+- CSV-Dateien werden nicht mehr verwendet.
 
 ## Lokal ansehen
 
@@ -30,10 +27,8 @@ Statisches Dashboard mit echten OSRM-Fahrzeiten von **Steffisburg** zu den Magic
 python3 -m http.server 8000
 ```
 
-Dann `http://localhost:8000` öffnen.
+Dann `http://localhost:8000` öffnen. Beim ersten Aufruf muss eine Startadresse eingegeben werden.
 
 ## GitHub Pages
 
-Der Workflow `.github/workflows/pages.yml` stellt `index.html` und `data/` über GitHub Pages bereit, wenn eine Änderung auf `main` gemergt wird. Er kann auch manuell über **Actions → Deploy GitHub Pages → Run workflow** gestartet werden.
-
-Vor dem ersten Deployment ist einmalig unter **Settings → Pages → Build and deployment → Source** die Option **GitHub Actions** auszuwählen. Danach übernimmt der Workflow die Veröffentlichung.
+Der Workflow `.github/workflows/pages.yml` stellt `index.html` und `data/` über GitHub Pages bereit, wenn eine Änderung auf `main` gemergt wird.
